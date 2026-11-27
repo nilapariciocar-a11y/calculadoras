@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora FIRE: cuánto necesitas para vivir de tus inversiones</title><meta name="description" content="Calcula el capital que necesitas para la independencia financiera con la regla del 4 % y cuántos años tardarás en conseguirlo."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/jubilacion-fire.html">
+<meta property="og:title" content="Calculadora FIRE: cuánto necesitas para vivir de tus inversiones"><meta property="og:description" content="Calcula el capital que necesitas para la independencia financiera con la regla del 4 % y cuántos años tardarás en conseguirlo.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de independencia financiera (FIRE)", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>Calculadora de independencia financiera (FIRE)</h1><p class="lead">¿Cuánto dinero hace falta para vivir de las rentas? Calcula tu cifra objetivo y cuándo podrías alcanzarla.</p>
+<div class="card calc"><div><div class="field"><label for="g">Gastos anuales</label><div class="inp"><input id="g" type="number" inputmode="decimal" step="500" value="24000"><span>€</span></div></div><div class="field"><label for="t">Tasa de retirada segura</label><div class="inp"><input id="t" type="number" inputmode="decimal" step="0.1" value="4"><span>%</span></div></div><div class="field"><label for="h">Inversiones actuales</label><div class="inp"><input id="h" type="number" inputmode="decimal" step="1000" value="20000"><span>€</span></div></div><div class="field"><label for="a">Aportación mensual</label><div class="inp"><input id="a" type="number" inputmode="decimal" step="50" value="600"><span>€</span></div></div><div class="field"><label for="r">Rentabilidad real anual</label><div class="inp"><input id="r" type="number" inputmode="decimal" step="0.1" value="5"><span>%</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>La regla del 4 %</h2>
+<p>La idea viene de estudios con datos históricos de Estados Unidos: retirar cada año un 4 % de una cartera diversificada
+(ajustando por inflación) habría permitido que el dinero durara al menos 30 años en la mayoría de escenarios. De ahí sale que
+necesitas unas <strong>25 veces tus gastos anuales</strong>.</p>
+<p>Para horizontes más largos o si quieres más margen, muchos usan un 3-3,5 %.</p>
+<h2>Cómo leer el resultado</h2><p>Usa una rentabilidad <strong>real</strong> (descontada la inflación) para que el capital objetivo
+esté en euros de hoy. No incluye impuestos ni pensiones públicas, que pueden reducir mucho la cifra necesaria.</p></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="interes-compuesto.html">Calculadora de interés compuesto</a></li><li><a href="hipoteca.html">Calculadora de hipoteca</a></li><li><a href="tin-tae.html">Calculadora de TIN a TAE</a></li><li><a href="regla-50-30-20.html">Calculadora de la regla 50/30/20</a></li><li><a href="fondo-de-emergencia.html">Calculadora de fondo de emergencia</a></li><li><a href="inflacion.html">Calculadora de inflación</a></li><li><a href="comisiones-fondos.html">Calculadora del coste de las comisiones</a></li><li><a href="duplicar-dinero.html">¿Cuánto tarda en duplicarse tu dinero?</a></li></ul>
+<script>const CALC=(val)=>{const obj=val('g')/(val('t')/100||1),a=val('a'),i=Math.pow(1+val('r')/100,1/12)-1;let v=val('h'),m=0;const ch=[[0,v]];
+while(v<obj&&m<1200){v=v*(1+i)+a;m++;if(m%12==0)ch.push([m/12,v])}
+return {rows:[['Capital objetivo',eur(obj)],['Años para conseguirlo',m>=1200?'Más de 100':num(m/12,1)],
+['Te faltan',eur(Math.max(0,obj-val('h')))],['Ingresos anuales que generaría',eur(obj*val('t')/100)]],chart:ch,chartTitle:'Evolución hasta tu objetivo'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>

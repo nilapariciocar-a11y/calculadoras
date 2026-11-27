@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regla del 72: cuántos años tarda en duplicarse tu dinero | Calculadora</title><meta name="description" content="Calcula en cuántos años se duplica tu dinero (o una deuda) según el tipo de interés, con la regla del 72 y el cálculo exacto."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/duplicar-dinero.html">
+<meta property="og:title" content="Regla del 72: cuántos años tarda en duplicarse tu dinero | Calculadora"><meta property="og:description" content="Calcula en cuántos años se duplica tu dinero (o una deuda) según el tipo de interés, con la regla del 72 y el cálculo exacto.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "¿Cuánto tarda en duplicarse tu dinero?", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>¿Cuánto tarda en duplicarse tu dinero?</h1><p class="lead">Un truco mental para saber en cuántos años se duplica una inversión o una deuda: divide 72 entre el interés.</p>
+<div class="card calc"><div><div class="field"><label for="r">Interés o rentabilidad anual</label><div class="inp"><input id="r" type="number" inputmode="decimal" step="0.1" value="6"><span>%</span></div></div><div class="field"><label for="c">Cantidad</label><div class="inp"><input id="c" type="number" inputmode="decimal" step="500" value="10000"><span>€</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>La regla del 72</h2>
+<p>Divide 72 entre el tipo de interés anual y obtendrás, aproximadamente, los años que tarda una cantidad en duplicarse. Al 6 %,
+unos 12 años; al 9 %, unos 8. Funciona bien para tipos entre el 2 % y el 15 %.</p>
+<h2>También para las deudas</h2><p>La regla funciona igual en tu contra: una deuda de tarjeta al 24 % que no pagas se duplica en solo
+tres años. Por eso conviene cancelar primero las deudas caras antes de invertir.</p></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="interes-compuesto.html">Calculadora de interés compuesto</a></li><li><a href="hipoteca.html">Calculadora de hipoteca</a></li><li><a href="tin-tae.html">Calculadora de TIN a TAE</a></li><li><a href="regla-50-30-20.html">Calculadora de la regla 50/30/20</a></li><li><a href="fondo-de-emergencia.html">Calculadora de fondo de emergencia</a></li><li><a href="inflacion.html">Calculadora de inflación</a></li><li><a href="comisiones-fondos.html">Calculadora del coste de las comisiones</a></li><li><a href="jubilacion-fire.html">Calculadora de independencia financiera (FIRE)</a></li></ul>
+<script>const CALC=(val)=>{const r=val('r')/100,c=val('c'),ex=r>0?Math.log(2)/Math.log(1+r):Infinity;const ch=[];
+for(let y=0;y<=Math.min(60,Math.ceil(ex||0));y++)ch.push([y,c*Math.pow(1+r,y)]);
+return {rows:[['Años para duplicar (exacto)',num(ex,1)],['Regla del 72',r>0?num(72/(r*100),1):'—'],
+['Tendrás '+eur(2*c)+' en el año',isFinite(ex)?num(Math.ceil(ex),0):'—'],['Para triplicar',r>0?num(Math.log(3)/Math.log(1+r),1)+' años':'—']],chart:ch,chartTitle:'Crecimiento año a año'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>

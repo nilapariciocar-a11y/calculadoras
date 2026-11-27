@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de inflación: cuánto valdrá tu dinero en el futuro</title><meta name="description" content="Calcula cuánto poder adquisitivo pierde tu dinero con la inflación y cuánto costará en el futuro lo que hoy cuesta una cantidad."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/inflacion.html">
+<meta property="og:title" content="Calculadora de inflación: cuánto valdrá tu dinero en el futuro"><meta property="og:description" content="Calcula cuánto poder adquisitivo pierde tu dinero con la inflación y cuánto costará en el futuro lo que hoy cuesta una cantidad.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de inflación", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>Calculadora de inflación</h1><p class="lead">Si tu dinero no crece al menos como los precios, cada año compra menos. Calcula el efecto de la inflación.</p>
+<div class="card calc"><div><div class="field"><label for="c">Cantidad de hoy</label><div class="inp"><input id="c" type="number" inputmode="decimal" step="100" value="1000"><span>€</span></div></div><div class="field"><label for="i">Inflación anual media</label><div class="inp"><input id="i" type="number" inputmode="decimal" step="0.1" value="2.5"><span>%</span></div></div><div class="field"><label for="n">Años</label><div class="inp"><input id="n" type="number" inputmode="decimal" step="1" value="20"><span>años</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>Por qué importa la inflación</h2>
+<p>La inflación es la subida general de los precios. Con una inflación del 2-3 % anual parece poca cosa, pero en 20 o 30 años el
+dinero parado pierde una parte importante de lo que puede comprar.</p>
+<p>Lo que cuenta es la <strong>rentabilidad real</strong>: lo que ganas menos la inflación. Una cuenta al 1 % con una inflación del
+3 % te hace perder un 2 % de poder adquisitivo cada año.</p>
+<h2>Cómo protegerte</h2><ul><li>Mantén en liquidez solo el fondo de emergencia y lo que vayas a gastar a corto plazo.</li>
+<li>Para el largo plazo, busca activos que históricamente hayan superado a la inflación, aceptando su riesgo.</li></ul></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="interes-compuesto.html">Calculadora de interés compuesto</a></li><li><a href="hipoteca.html">Calculadora de hipoteca</a></li><li><a href="tin-tae.html">Calculadora de TIN a TAE</a></li><li><a href="regla-50-30-20.html">Calculadora de la regla 50/30/20</a></li><li><a href="fondo-de-emergencia.html">Calculadora de fondo de emergencia</a></li><li><a href="comisiones-fondos.html">Calculadora del coste de las comisiones</a></li><li><a href="jubilacion-fire.html">Calculadora de independencia financiera (FIRE)</a></li><li><a href="duplicar-dinero.html">¿Cuánto tarda en duplicarse tu dinero?</a></li></ul>
+<script>const CALC=(val)=>{const c=val('c'),i=val('i')/100,n=Math.max(0,Math.min(80,Math.round(val('n'))));const ch=[];
+for(let y=0;y<=n;y++)ch.push([y,c/Math.pow(1+i,y)]);const real=c/Math.pow(1+i,n),fut=c*Math.pow(1+i,n);
+return {rows:[['Poder adquisitivo en '+n+' años',eur(real)],['Pérdida de valor',c>0?num((1-real/c)*100,0)+' %':'—'],
+['Lo que hoy cuesta '+eur(c)+' costará',eur(fut)],['Rentabilidad mínima para no perder','> '+pct(i,1)]],chart:ch,chartTitle:'Valor real de tu dinero año a año'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>

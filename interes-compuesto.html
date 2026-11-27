@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de interés compuesto con aportaciones mensuales | Gratis</title><meta name="description" content="Calcula cuánto tendrás invirtiendo cada mes con interés compuesto: capital final, lo que aportas y los intereses generados, año a año."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/interes-compuesto.html">
+<meta property="og:title" content="Calculadora de interés compuesto con aportaciones mensuales | Gratis"><meta property="og:description" content="Calcula cuánto tendrás invirtiendo cada mes con interés compuesto: capital final, lo que aportas y los intereses generados, año a año.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de interés compuesto", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué rentabilidad es realista?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del activo. Históricamente, la bolsa mundial ha dado de media en torno a un 5-7 % anual a largo plazo, con años muy negativos por el camino. Los depósitos y la renta fija suelen dar bastante menos. Rentabilidades pasadas no garantizan las futuras."}}, {"@type": "Question", "name": "¿Incluye impuestos e inflación?", "acceptedAnswer": {"@type": "Answer", "text": "No. Para ver el poder adquisitivo real, puedes restar la inflación a la rentabilidad (por ejemplo, 7 % − 2 % = 5 %) o usar la calculadora de inflación."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>Calculadora de interés compuesto</h1><p class="lead">Descubre cuánto puede crecer tu dinero si inviertes una cantidad inicial y aportas cada mes durante años.</p>
+<div class="card calc"><div><div class="field"><label for="c0">Capital inicial</label><div class="inp"><input id="c0" type="number" inputmode="decimal" step="100" value="1000"><span>€</span></div></div><div class="field"><label for="a">Aportación mensual</label><div class="inp"><input id="a" type="number" inputmode="decimal" step="10" value="100"><span>€</span></div></div><div class="field"><label for="r">Rentabilidad anual esperada</label><div class="inp"><input id="r" type="number" inputmode="decimal" step="0.1" value="7"><span>%</span></div></div><div class="field"><label for="n">Años</label><div class="inp"><input id="n" type="number" inputmode="decimal" step="1" value="30"><span>años</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>Cómo funciona el interés compuesto</h2>
+<p>Con el interés compuesto, los intereses que ganas se suman al capital y, a partir de ese momento, también generan intereses.
+Al principio la diferencia es pequeña, pero con los años el efecto se acelera: en inversiones a largo plazo, buena parte del
+resultado final no sale de lo que aportas sino de los intereses acumulados.</p>
+<p>Esta calculadora supone que aportas la misma cantidad cada mes y que la rentabilidad anual se reparte de forma equivalente
+entre los doce meses. Es una simplificación: en la realidad la rentabilidad varía cada año y puede ser negativa.</p>
+<h2>Tres ideas para sacarle partido</h2>
+<ul><li><strong>Empieza pronto.</strong> El tiempo pesa más que la cantidad: diez años más de margen suelen valer más que doblar la aportación.</li>
+<li><strong>Vigila las comisiones.</strong> Un 1 % anual de comisión también se compone, pero en tu contra.</li>
+<li><strong>Sé constante.</strong> Aportar cada mes de forma automática evita la tentación de intentar adivinar el mercado.</li></ul><h2>Preguntas frecuentes</h2><h3>¿Qué rentabilidad es realista?</h3><p>Depende del activo. Históricamente, la bolsa mundial ha dado de media en torno a un 5-7 % anual a largo plazo, con años muy negativos por el camino. Los depósitos y la renta fija suelen dar bastante menos. Rentabilidades pasadas no garantizan las futuras.</p><h3>¿Incluye impuestos e inflación?</h3><p>No. Para ver el poder adquisitivo real, puedes restar la inflación a la rentabilidad (por ejemplo, 7 % − 2 % = 5 %) o usar la calculadora de inflación.</p></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="hipoteca.html">Calculadora de hipoteca</a></li><li><a href="tin-tae.html">Calculadora de TIN a TAE</a></li><li><a href="regla-50-30-20.html">Calculadora de la regla 50/30/20</a></li><li><a href="fondo-de-emergencia.html">Calculadora de fondo de emergencia</a></li><li><a href="inflacion.html">Calculadora de inflación</a></li><li><a href="comisiones-fondos.html">Calculadora del coste de las comisiones</a></li><li><a href="jubilacion-fire.html">Calculadora de independencia financiera (FIRE)</a></li><li><a href="duplicar-dinero.html">¿Cuánto tarda en duplicarse tu dinero?</a></li></ul>
+<script>const CALC=(val)=>{const c0=val('c0'),a=val('a'),r=val('r')/100,n=Math.max(0,Math.min(80,Math.round(val('n'))));
+const i=Math.pow(1+r,1/12)-1;let v=c0;const ch=[];
+for(let y=1;y<=n;y++){for(let m=0;m<12;m++)v=v*(1+i)+a;ch.push([y,v])}
+const ap=c0+a*12*n;
+return {rows:[['Capital final',eur(v)],['Total aportado',eur(ap)],['Intereses generados',eur(v-ap)],
+['Los intereses son',ap>0?num((v-ap)/ap*100,0)+' % de lo aportado':'—']],chart:ch,chartTitle:'Capital acumulado por año'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>

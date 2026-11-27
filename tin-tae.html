@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora TIN a TAE con comisión de apertura | Gratis</title><meta name="description" content="Convierte el TIN de un préstamo en TAE teniendo en cuenta la comisión de apertura y el plazo. Descubre el coste real antes de firmar."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/tin-tae.html">
+<meta property="og:title" content="Calculadora TIN a TAE con comisión de apertura | Gratis"><meta property="og:description" content="Convierte el TIN de un préstamo en TAE teniendo en cuenta la comisión de apertura y el plazo. Descubre el coste real antes de firmar.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de TIN a TAE", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué mi TAE no coincide exactamente con la del banco?", "acceptedAnswer": {"@type": "Answer", "text": "El banco puede incluir otros gastos obligatorios (seguros vinculados, comisiones de estudio) o redondear de otra forma. Esta calculadora solo tiene en cuenta la comisión de apertura."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>Calculadora de TIN a TAE</h1><p class="lead">El TIN es el interés «puro»; la TAE incluye las comisiones y muestra el coste real. Calcula la diferencia.</p>
+<div class="card calc"><div><div class="field"><label for="p">Importe del préstamo</label><div class="inp"><input id="p" type="number" inputmode="decimal" step="100" value="10000"><span>€</span></div></div><div class="field"><label for="r">TIN anual</label><div class="inp"><input id="r" type="number" inputmode="decimal" step="0.05" value="7"><span>%</span></div></div><div class="field"><label for="c">Comisión de apertura</label><div class="inp"><input id="c" type="number" inputmode="decimal" step="0.1" value="2"><span>%</span></div></div><div class="field"><label for="n">Plazo</label><div class="inp"><input id="n" type="number" inputmode="decimal" step="1" value="48"><span>meses</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>Qué diferencia hay entre TIN y TAE</h2>
+<p>El <strong>TIN</strong> (tipo de interés nominal) es el porcentaje que el banco aplica sobre el capital. La <strong>TAE</strong>
+(tasa anual equivalente) añade la frecuencia de los pagos y las comisiones obligatorias, como la de apertura. Por eso dos préstamos
+con el mismo TIN pueden tener costes muy distintos.</p>
+<p>La calculadora busca el tipo de interés que iguala lo que realmente recibes (el importe menos la comisión) con todas las cuotas
+que pagarás, y lo expresa en términos anuales. Es el mismo método que usan las entidades para calcular la TAE.</p>
+<h2>Consejos</h2><ul><li>Compara siempre préstamos por TAE y por coste total, con el mismo plazo.</li>
+<li>Cuanto más corto es el préstamo, más pesa la comisión de apertura en la TAE.</li></ul><h2>Preguntas frecuentes</h2><h3>¿Por qué mi TAE no coincide exactamente con la del banco?</h3><p>El banco puede incluir otros gastos obligatorios (seguros vinculados, comisiones de estudio) o redondear de otra forma. Esta calculadora solo tiene en cuenta la comisión de apertura.</p></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="interes-compuesto.html">Calculadora de interés compuesto</a></li><li><a href="hipoteca.html">Calculadora de hipoteca</a></li><li><a href="regla-50-30-20.html">Calculadora de la regla 50/30/20</a></li><li><a href="fondo-de-emergencia.html">Calculadora de fondo de emergencia</a></li><li><a href="inflacion.html">Calculadora de inflación</a></li><li><a href="comisiones-fondos.html">Calculadora del coste de las comisiones</a></li><li><a href="jubilacion-fire.html">Calculadora de independencia financiera (FIRE)</a></li><li><a href="duplicar-dinero.html">¿Cuánto tarda en duplicarse tu dinero?</a></li></ul>
+<script>const CALC=(val)=>{const p=val('p'),i=val('r')/100/12,c=val('c')/100,N=Math.max(1,Math.round(val('n')));
+const q=i>0?p*i/(1-Math.pow(1+i,-N)):p/N;const net=p*(1-c);
+const pv=j=>j>0?q*(1-Math.pow(1+j,-N))/j:q*N;let lo=0,hi=1;
+for(let k=0;k<100;k++){const m=(lo+hi)/2;if(pv(m)>net)lo=m;else hi=m}
+const tae=Math.pow(1+(lo+hi)/2,12)-1;
+return {rows:[['TAE',pct(tae)],['Cuota mensual',eur(q,2)],['Comisión de apertura',eur(p*c,2)],
+['Coste total (intereses + comisión)',eur(q*N-p+p*c,2)]],chart:[['TIN',val('r')],['TAE',tae*100]],chartFmt:x=>num(x,2)+' %',chartTitle:'TIN frente a TAE'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>

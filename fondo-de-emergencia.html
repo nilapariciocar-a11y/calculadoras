@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de fondo de emergencia: cuánto necesitas y cuándo lo tendrás</title><meta name="description" content="Calcula cuánto dinero necesitas en tu fondo de emergencia según tus gastos y cuántos meses tardarás en completarlo."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/fondo-de-emergencia.html">
+<meta property="og:title" content="Calculadora de fondo de emergencia: cuánto necesitas y cuándo lo tendrás"><meta property="og:description" content="Calcula cuánto dinero necesitas en tu fondo de emergencia según tus gastos y cuántos meses tardarás en completarlo.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de fondo de emergencia", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>Calculadora de fondo de emergencia</h1><p class="lead">Antes de invertir, conviene tener un colchón para imprevistos. Calcula cuánto necesitas y cuánto tardarás en reunirlo.</p>
+<div class="card calc"><div><div class="field"><label for="g">Gastos mensuales imprescindibles</label><div class="inp"><input id="g" type="number" inputmode="decimal" step="50" value="1200"><span>€</span></div></div><div class="field"><label for="m">Meses de cobertura</label><div class="inp"><input id="m" type="number" inputmode="decimal" step="1" value="6"><span>meses</span></div></div><div class="field"><label for="h">Ahorro que ya tienes</label><div class="inp"><input id="h" type="number" inputmode="decimal" step="100" value="2000"><span>€</span></div></div><div class="field"><label for="a">Ahorro mensual</label><div class="inp"><input id="a" type="number" inputmode="decimal" step="10" value="200"><span>€</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>Cuántos meses necesitas</h2>
+<p>Lo habitual es entre <strong>3 y 6 meses de gastos imprescindibles</strong>. Si tus ingresos son variables, trabajas por cuenta
+propia o tienes personas a tu cargo, es prudente acercarse a 6-12 meses.</p>
+<h2>Dónde guardarlo</h2>
+<p>En un sitio seguro y disponible al momento: una cuenta remunerada o un depósito sin penalización. No es dinero para invertir en
+bolsa, porque lo necesitarás justo cuando las cosas vayan mal.</p>
+<h2>Para qué sirve</h2>
+<p>Evita endeudarte con la tarjeta ante un imprevisto y te permite no vender tus inversiones en el peor momento.</p></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="interes-compuesto.html">Calculadora de interés compuesto</a></li><li><a href="hipoteca.html">Calculadora de hipoteca</a></li><li><a href="tin-tae.html">Calculadora de TIN a TAE</a></li><li><a href="regla-50-30-20.html">Calculadora de la regla 50/30/20</a></li><li><a href="inflacion.html">Calculadora de inflación</a></li><li><a href="comisiones-fondos.html">Calculadora del coste de las comisiones</a></li><li><a href="jubilacion-fire.html">Calculadora de independencia financiera (FIRE)</a></li><li><a href="duplicar-dinero.html">¿Cuánto tarda en duplicarse tu dinero?</a></li></ul>
+<script>const CALC=(val)=>{const obj=val('g')*val('m'),h=val('h'),a=val('a'),f=Math.max(0,obj-h),t=f<=0?0:(a>0?Math.ceil(f/a):Infinity);
+return {rows:[['Fondo objetivo',eur(obj)],['Te falta',eur(f)],['Meses para completarlo',t===Infinity?'Aumenta el ahorro mensual':num(t,0)],
+['Cubierto ahora',obj>0?num(Math.min(1,h/obj)*100,0)+' %':'—']],chart:[['Tienes',Math.min(h,obj)],['Te falta',f]],chartTitle:'Progreso'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>

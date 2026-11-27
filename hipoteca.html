@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de hipoteca: cuota mensual e intereses totales | Gratis</title><meta name="description" content="Calcula la cuota mensual de tu hipoteca o préstamo, los intereses totales que pagarás y cómo baja el capital pendiente cada año."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/hipoteca.html">
+<meta property="og:title" content="Calculadora de hipoteca: cuota mensual e intereses totales | Gratis"><meta property="og:description" content="Calcula la cuota mensual de tu hipoteca o préstamo, los intereses totales que pagarás y cómo baja el capital pendiente cada año.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de hipoteca", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Sirve para préstamos personales?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, siempre que el préstamo tenga cuota fija. Pon el plazo en años (por ejemplo, 0,5 para seis meses)."}}, {"@type": "Question", "name": "¿Incluye seguros y gastos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo calcula capital e intereses. Seguros, tasación o comisiones se pagan aparte."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>Calculadora de hipoteca</h1><p class="lead">Calcula la cuota de una hipoteca o préstamo con cuota fija (sistema francés) y cuánto pagarás en intereses.</p>
+<div class="card calc"><div><div class="field"><label for="p">Importe del préstamo</label><div class="inp"><input id="p" type="number" inputmode="decimal" step="1000" value="150000"><span>€</span></div></div><div class="field"><label for="r">Tipo de interés anual (TIN)</label><div class="inp"><input id="r" type="number" inputmode="decimal" step="0.05" value="3"><span>%</span></div></div><div class="field"><label for="n">Plazo</label><div class="inp"><input id="n" type="number" inputmode="decimal" step="1" value="25"><span>años</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>Cómo se calcula la cuota</h2>
+<p>La mayoría de hipotecas en España usan el sistema francés: pagas siempre la misma cuota, pero al principio casi toda es
+interés y, con el tiempo, cada vez más parte se destina a devolver capital. Por eso el capital pendiente baja despacio los
+primeros años y más rápido al final.</p>
+<p>La cuota depende de tres cosas: el importe, el tipo de interés y el plazo. Alargar el plazo reduce la cuota mensual pero
+aumenta mucho los intereses totales.</p>
+<h2>Antes de firmar</h2>
+<ul><li>Compara ofertas por <strong>TAE</strong>, no solo por el TIN: la TAE incluye comisiones y productos vinculados.</li>
+<li>Una regla prudente es que la cuota no supere el <strong>30-35 % de tus ingresos netos</strong>.</li>
+<li>En hipotecas variables, simula la cuota con un tipo 2-3 puntos más alto para ver si podrías asumirla.</li></ul><h2>Preguntas frecuentes</h2><h3>¿Sirve para préstamos personales?</h3><p>Sí, siempre que el préstamo tenga cuota fija. Pon el plazo en años (por ejemplo, 0,5 para seis meses).</p><h3>¿Incluye seguros y gastos?</h3><p>No. Solo calcula capital e intereses. Seguros, tasación o comisiones se pagan aparte.</p></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="interes-compuesto.html">Calculadora de interés compuesto</a></li><li><a href="tin-tae.html">Calculadora de TIN a TAE</a></li><li><a href="regla-50-30-20.html">Calculadora de la regla 50/30/20</a></li><li><a href="fondo-de-emergencia.html">Calculadora de fondo de emergencia</a></li><li><a href="inflacion.html">Calculadora de inflación</a></li><li><a href="comisiones-fondos.html">Calculadora del coste de las comisiones</a></li><li><a href="jubilacion-fire.html">Calculadora de independencia financiera (FIRE)</a></li><li><a href="duplicar-dinero.html">¿Cuánto tarda en duplicarse tu dinero?</a></li></ul>
+<script>const CALC=(val)=>{const p=val('p'),i=val('r')/100/12,N=Math.max(1,Math.round(val('n')*12));
+const q=i>0?p*i/(1-Math.pow(1+i,-N)):p/N;let b=p;const ch=[];
+for(let k=1;k<=N;k++){b=b*(1+i)-q;if(k%12==0)ch.push([k/12,Math.max(0,b)])}
+return {rows:[['Cuota mensual',eur(q,2)],['Total pagado',eur(q*N)],['Intereses totales',eur(q*N-p)],
+['Intereses sobre el préstamo',p>0?num((q*N-p)/p*100,0)+' %':'—']],chart:ch,chartTitle:'Capital pendiente al final de cada año'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>

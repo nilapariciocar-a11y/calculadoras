@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regla 50/30/20: calculadora de presupuesto mensual | Gratis</title><meta name="description" content="Reparte tu sueldo con la regla 50/30/20: cuánto destinar a necesidades, a caprichos y al ahorro cada mes y cada año."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/regla-50-30-20.html">
+<meta property="og:title" content="Regla 50/30/20: calculadora de presupuesto mensual | Gratis"><meta property="og:description" content="Reparte tu sueldo con la regla 50/30/20: cuánto destinar a necesidades, a caprichos y al ahorro cada mes y cada año.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de la regla 50/30/20", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>Calculadora de la regla 50/30/20</h1><p class="lead">Una forma sencilla de organizar tu sueldo: 50 % para necesidades, 30 % para caprichos y 20 % para ahorrar o pagar deudas.</p>
+<div class="card calc"><div><div class="field"><label for="s">Ingresos netos mensuales</label><div class="inp"><input id="s" type="number" inputmode="decimal" step="50" value="1600"><span>€</span></div></div><div class="field"><label for="ah">Porcentaje de ahorro</label><div class="inp"><input id="ah" type="number" inputmode="decimal" step="1" value="20"><span>%</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>Qué entra en cada grupo</h2>
+<ul><li><strong>Necesidades (50 %):</strong> vivienda, suministros, comida básica, transporte, seguros y pagos mínimos de deudas.</li>
+<li><strong>Caprichos (30 %):</strong> restaurantes, ocio, viajes, suscripciones, ropa que no es imprescindible.</li>
+<li><strong>Ahorro (20 %):</strong> fondo de emergencia, inversión y amortizar deudas antes de tiempo.</li></ul>
+<p>Si quieres ahorrar más, cambia el porcentaje de ahorro: la calculadora reparte el resto manteniendo la proporción 50/30 entre
+necesidades y caprichos.</p>
+<h2>El truco que funciona</h2>
+<p>Págate a ti primero: programa una transferencia automática al ahorro el mismo día que cobras. Lo que queda a final de mes
+casi nunca existe.</p></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="interes-compuesto.html">Calculadora de interés compuesto</a></li><li><a href="hipoteca.html">Calculadora de hipoteca</a></li><li><a href="tin-tae.html">Calculadora de TIN a TAE</a></li><li><a href="fondo-de-emergencia.html">Calculadora de fondo de emergencia</a></li><li><a href="inflacion.html">Calculadora de inflación</a></li><li><a href="comisiones-fondos.html">Calculadora del coste de las comisiones</a></li><li><a href="jubilacion-fire.html">Calculadora de independencia financiera (FIRE)</a></li><li><a href="duplicar-dinero.html">¿Cuánto tarda en duplicarse tu dinero?</a></li></ul>
+<script>const CALC=(val)=>{const s=val('s'),ah=Math.min(100,Math.max(0,val('ah')))/100,rest=1-ah,nec=rest*5/8,cap=rest*3/8;
+return {rows:[['Ahorro mensual',eur(s*ah)],['Necesidades ('+num(nec*100,0)+' %)',eur(s*nec)],['Caprichos ('+num(cap*100,0)+' %)',eur(s*cap)],
+['Ahorro en un año',eur(s*ah*12)]],chart:[['Necesidades',s*nec],['Caprichos',s*cap],['Ahorro',s*ah]],chartTitle:'Reparto mensual'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>

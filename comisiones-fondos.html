@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuánto te cuestan las comisiones de un fondo | Calculadora gratis</title><meta name="description" content="Compara un fondo barato y uno caro: calcula cuánto dinero te cuestan las comisiones de gestión a lo largo de los años."><link rel="canonical" href="https://nilapariciocar-a11y.github.io/calculadoras/comisiones-fondos.html">
+<meta property="og:title" content="Cuánto te cuestan las comisiones de un fondo | Calculadora gratis"><meta property="og:description" content="Compara un fondo barato y uno caro: calcula cuánto dinero te cuestan las comisiones de gestión a lo largo de los años.">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora del coste de las comisiones", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script></head><body>
+<header><a class="logo" href="./">Calculadoras <span>Dinero Sin Rollos</span></a>
+<nav><a href="./">Todas</a><a href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">YouTube</a></nav></header>
+<main><h1>Calculadora del coste de las comisiones</h1><p class="lead">Un 1 % de comisión parece poco, pero se compone año tras año. Compara dos fondos con distinta comisión.</p>
+<div class="card calc"><div><div class="field"><label for="c0">Inversión inicial</label><div class="inp"><input id="c0" type="number" inputmode="decimal" step="500" value="10000"><span>€</span></div></div><div class="field"><label for="a">Aportación mensual</label><div class="inp"><input id="a" type="number" inputmode="decimal" step="10" value="100"><span>€</span></div></div><div class="field"><label for="r">Rentabilidad bruta anual</label><div class="inp"><input id="r" type="number" inputmode="decimal" step="0.1" value="7"><span>%</span></div></div><div class="field"><label for="n">Años</label><div class="inp"><input id="n" type="number" inputmode="decimal" step="1" value="30"><span>años</span></div></div><div class="field"><label for="f1">Comisión fondo barato</label><div class="inp"><input id="f1" type="number" inputmode="decimal" step="0.05" value="0.2"><span>%</span></div></div><div class="field"><label for="f2">Comisión fondo caro</label><div class="inp"><input id="f2" type="number" inputmode="decimal" step="0.05" value="1.8"><span>%</span></div></div></div><div><div class="res" id="res"></div></div></div>
+<div class="card chart"><label id="charttitle"></label><div id="chart"></div></div>
+<article><h2>El enemigo silencioso</h2>
+<p>La comisión de gestión (y los gastos corrientes, o TER) se descuenta cada año del valor del fondo, tanto si gana como si
+pierde. Como se cobra sobre todo el capital acumulado, su efecto crece con el tiempo exactamente igual que el interés compuesto.</p>
+<p>Los fondos indexados y los ETF suelen tener gastos de entre el 0,05 % y el 0,5 %. Muchos fondos de gestión activa comercializados
+por bancos superan el 1,5 %.</p>
+<h2>Qué mirar</h2><ul><li>Los <strong>gastos corrientes</strong> que aparecen en el documento de datos fundamentales (KID).</li>
+<li>Si el fondo ha batido de verdad a su índice de referencia después de comisiones, durante muchos años.</li></ul></article>
+<div class="card promo"><div><strong>¿Prefieres verlo en 30 segundos?</strong><br><span class="note">Vídeos cortos de finanzas sin rollos.</span></div>
+<a class="btn" href="https://www.youtube.com/@DineroSinRollosTV" rel="noopener">Ver en YouTube</a></div>
+<h2>Otras calculadoras</h2><ul><li><a href="interes-compuesto.html">Calculadora de interés compuesto</a></li><li><a href="hipoteca.html">Calculadora de hipoteca</a></li><li><a href="tin-tae.html">Calculadora de TIN a TAE</a></li><li><a href="regla-50-30-20.html">Calculadora de la regla 50/30/20</a></li><li><a href="fondo-de-emergencia.html">Calculadora de fondo de emergencia</a></li><li><a href="inflacion.html">Calculadora de inflación</a></li><li><a href="jubilacion-fire.html">Calculadora de independencia financiera (FIRE)</a></li><li><a href="duplicar-dinero.html">¿Cuánto tarda en duplicarse tu dinero?</a></li></ul>
+<script>const CALC=(val)=>{const c0=val('c0'),a=val('a'),r=val('r')/100,n=Math.max(0,Math.min(80,Math.round(val('n'))));
+const fv=f=>{const i=Math.pow(1+r-f,1/12)-1;let v=c0;for(let m=0;m<12*n;m++)v=v*(1+i)+a;return v};
+const b=fv(val('f1')/100),c=fv(val('f2')/100);
+return {rows:[['Diferencia por comisiones',eur(b-c)],['Fondo barato',eur(b)],['Fondo caro',eur(c)],['Total aportado',eur(c0+a*12*n)]],
+chart:[['Barato',b],['Caro',c]],chartTitle:'Capital final'}};</script><script src="app.js"></script></main>
+<footer>Contenido educativo: los resultados son estimaciones y no constituyen asesoramiento financiero ni fiscal.
+Los cálculos se hacen en tu navegador; no guardamos ningún dato. · <a href="privacidad.html">Privacidad y aviso legal</a></footer>
+</body></html>
